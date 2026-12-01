@@ -8,7 +8,7 @@
 
 It has a **dual nature**:
 
-- **VTEX IO app** (`react@2.x` + `messages@0.x` builders) — consumed as `vtex.address-form` peer dep inside the VTEX IO platform
+- **VTEX IO app** (`react@3.x` + `messages@1.x` builders) — consumed as `vtex.address-form` peer dep inside the VTEX IO platform
 - **npm package** (`@vtex/address-form`) — published from `react/lib/` via Rollup, consumed by non-IO apps and the `demo/` standalone app
 
 It is consumed by:
@@ -24,7 +24,7 @@ Any change to the exported component API or the country rules shape is a **break
 
 | Layer | Tooling |
 |---|---|
-| Platform | VTEX IO (`react@2.x`, `messages@0.x` builders) |
+| Platform | VTEX IO (`react@3.x`, `messages@1.x` builders) |
 | Language | TypeScript 3.9 + JavaScript (mixed — new code in TS, legacy in JS) |
 | UI | React 16.x (peerDep: `15.x \|\| 16.x`) |
 | State | React Context only (`RulesContext`, `AddressContext`) — no Redux |

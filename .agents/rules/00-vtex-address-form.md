@@ -18,7 +18,7 @@ It is consumed by `vtex.omnishipping`, `vtex.shipping-preview`, `vtex.checkout`,
 
 ## Stack (do not invent alternatives)
 
-- VTEX IO `react@2.x` + `messages@0.x` builders (no `node` builder, no `graphql` builder)
+- VTEX IO `react@3.x` + `messages@1.x` builders (no `node` builder, no `graphql` builder)
 - React 16.x (peerDep: `15.x || 16.x`) — do not upgrade without an RFC
 - **TypeScript 3.9** for new code; JavaScript (JSX/JS) for legacy files. Do not migrate past TS 3.9 without an RFC.
 - **No Redux, no MobX** — state is managed entirely via React Context (`RulesContext`, `AddressContext`)
