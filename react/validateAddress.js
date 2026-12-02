@@ -23,7 +23,14 @@ export function isValidAddress(address, rules) {
     validatedAddress,
     (memo, field, name) => {
       if (field.valid === false) {
-        memo[name] = validateField(field.value, name, validatedAddress, rules)
+        const validation = validateField(
+          field.value,
+          name,
+          validatedAddress,
+          rules
+        )
+
+        if (validation) memo[name] = validation
       }
 
       return memo
@@ -33,27 +40,24 @@ export function isValidAddress(address, rules) {
 
   const hasInvalidField = find(
     currentValidation,
-    (validation) => validation.valid === false
+    (validation) => validation && validation.valid === false
   )
 
-  if (hasInvalidField) {
-    return { valid: false, address: validatedAddress }
-  }
+  // Merge on both paths so a stale flag on a filled field is cleared even
+  // when another field is still invalid.
+  const mergedAddress = reduce(
+    validatedAddress,
+    (memo, field, name) => {
+      memo[name] = currentValidation[name]
+        ? { ...field, ...currentValidation[name] }
+        : field
 
-  return {
-    valid: true,
-    address: reduce(
-      validatedAddress,
-      (memo, field, name) => {
-        memo[name] = currentValidation[name]
-          ? { ...field, ...currentValidation[name] }
-          : field
+      return memo
+    },
+    {}
+  )
 
-        return memo
-      },
-      {}
-    ),
-  }
+  return { valid: !hasInvalidField, address: mergedAddress }
 }
 
 export function validateAddress(address, rules) {
