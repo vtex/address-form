@@ -14,15 +14,50 @@ import {
 
 export function isValidAddress(address, rules) {
   const validatedAddress = addFocusToNextInvalidField(address, rules)
-  const hasInvalidField = find(
+
+  // When no invalid field is found, addFocusToNextInvalidField returns the
+  // address as it came in, so a stale `valid: false` (e.g. a field that was
+  // empty on blur and filled later) would still make the submit fail once.
+  // Re-check the fields flagged as invalid against their current value.
+  const currentValidation = reduce(
     validatedAddress,
-    (field) => field.valid === false
+    (memo, field, name) => {
+      if (field.valid === false) {
+        const validation = validateField(
+          field.value,
+          name,
+          validatedAddress,
+          rules
+        )
+
+        if (validation) memo[name] = validation
+      }
+
+      return memo
+    },
+    {}
   )
 
-  return {
-    valid: !hasInvalidField,
-    address: validatedAddress,
-  }
+  const hasInvalidField = find(
+    currentValidation,
+    (validation) => validation && validation.valid === false
+  )
+
+  // Merge on both paths so a stale flag on a filled field is cleared even
+  // when another field is still invalid.
+  const mergedAddress = reduce(
+    validatedAddress,
+    (memo, field, name) => {
+      memo[name] = currentValidation[name]
+        ? { ...field, ...currentValidation[name] }
+        : field
+
+      return memo
+    },
+    {}
+  )
+
+  return { valid: !hasInvalidField, address: mergedAddress }
 }
 
 export function validateAddress(address, rules) {

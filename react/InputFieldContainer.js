@@ -46,6 +46,7 @@ class InputFieldContainer extends Component {
         ...clearedFields,
         [field.name]: {
           ...address[field.name],
+          showErrorMessage: undefined,
           postalCodeAutoCompleted: undefined,
           geolocationAutoCompleted: undefined,
           value,
